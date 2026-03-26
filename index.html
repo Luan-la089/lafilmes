@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imersão Useebrasil — LA Filmes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0C0700;
+      --surface: #141008;
+      --surface2: #1c160a;
+      --border: #2e2610;
+      --text: #f0ead8;
+      --muted: #7a7060;
+      --red: #e63946;
+      --amber: #F5B800;
+      --green: #2a9d8f;
+      --blue: #4cc9f0;
+      --accent: #F5B800;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ── HOME ── */
+    .home-header {
+      background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .home-header .tag {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .home-header h1 {
+      font-size: clamp(24px, 6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .home-header .sub {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .event-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .meta-item {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-item span { color: var(--text); font-weight: 500; }
+
+    /* ── CREW GRID ── */
+    .crew-section {
+      padding: 40px 20px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .crew-section h2 {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .crew-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .crew-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: block;
+    }
+    .crew-card:hover, .crew-card:active {
+      border-color: var(--amber);
+      background: var(--surface2);
+      transform: translateY(-1px);
+    }
+    .crew-card.all {
+      grid-column: 1 / -1;
+      border-color: #333;
+      background: linear-gradient(135deg, #1a1a1a, #111);
+    }
+    .crew-card.all:hover {
+      border-color: var(--blue);
+    }
+    .crew-icon { font-size: 28px; margin-bottom: 10px; }
+    .crew-name { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--accent); }
+    .crew-role { font-size: 12px; color: var(--muted); }
+    .crew-arrow {
+      float: right;
+      color: var(--muted);
+      font-size: 18px;
+      margin-top: -30px;
+    }
+
+    /* ── BRIEFING PAGE ── */
+    .briefing-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .back-btn:hover { border-color: var(--amber); }
+    .nav-title { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+    .briefing-hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 24px;
+    }
+    .briefing-icon { font-size: 36px; margin-bottom: 12px; }
+    .briefing-name { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .briefing-role { font-size: 14px; color: var(--amber); font-weight: 500; }
+
+    .briefing-content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* ── SECTIONS ── */
+    .section { margin-bottom: 36px; }
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card-body { font-size: 13px; color: #ccc; line-height: 1.7; }
+
+    /* ── MOMENT ITEMS ── */
+    .moment {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .moment.critical { border-color: var(--red); background: rgba(230,57,70,0.06); }
+    .moment.high { border-color: var(--amber); background: rgba(244,162,97,0.05); }
+    .moment.normal { border-color: var(--border); }
+
+    .moment-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .critical .moment-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .high .moment-dot { background: var(--amber); }
+    .normal .moment-dot { background: var(--muted); }
+
+    .moment-time {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: monospace;
+      margin-bottom: 3px;
+    }
+    .moment-desc { font-size: 14px; font-weight: 500; }
+    .moment-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* ── CHECKLIST ── */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      align-items: flex-start;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon { color: var(--muted); font-size: 16px; flex-shrink: 0; }
+    .check-icon.warn { color: var(--amber); }
+
+    /* ── REEL CARDS ── */
+    .reel-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .reel-header {
+      background: var(--surface);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reel-num {
+      background: var(--amber);
+      color: #000;
+      font-weight: 700;
+      font-size: 12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .reel-title { font-size: 14px; font-weight: 600; }
+    .reel-timing { font-size: 11px; color: var(--amber); margin-top: 2px; }
+    .reel-body {
+      background: var(--surface2);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #ccc;
+      line-height: 1.7;
+    }
+
+    /* ── RULE BOX ── */
+    .rule-box {
+      background: rgba(244,162,97,0.08);
+      border: 1px solid rgba(244,162,97,0.3);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #e8d5b5;
+      margin-bottom: 14px;
+    }
+    .rule-box strong { color: var(--amber); }
+
+    /* ── RISK TABLE ── */
+    .risk-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .risk-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .risk-title { font-size: 14px; font-weight: 500; }
+    .risk-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .risk-badge.alta { background: rgba(230,57,70,0.2); color: var(--red); }
+    .risk-badge.media { background: rgba(244,162,97,0.2); color: var(--amber); }
+    .risk-badge.baixa { background: rgba(42,157,143,0.2); color: var(--green); }
+    .risk-solution { font-size: 12px; color: var(--muted); }
+
+    /* ── DEPO QUESTIONS ── */
+    .question {
+      background: var(--surface);
+      border-left: 3px solid var(--blue);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      font-style: italic;
+      color: #d0e8f5;
+    }
+
+    /* ── BADGE TAG ── */
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .tag-pill.red { background: rgba(230,57,70,0.15); color: var(--red); border: 1px solid rgba(230,57,70,0.3); }
+    .tag-pill.amber { background: rgba(244,162,97,0.15); color: var(--amber); border: 1px solid rgba(244,162,97,0.3); }
+    .tag-pill.blue { background: rgba(76,201,240,0.1); color: var(--blue); border: 1px solid rgba(76,201,240,0.3); }
+
+    /* ── FOOTER ── */
+    .briefing-footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #444;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 400px) {
+      .crew-grid { grid-template-columns: 1fr; }
+      .crew-card.all { grid-column: 1; }
+    }
+
+    /* ── EDITABLE (only active in edit-mode) ── */
+    body.edit-mode [data-editable]:hover {
+      outline: 1px dashed rgba(245,184,0,0.35);
+      border-radius: 4px;
+      cursor: text;
+    }
+    body.edit-mode [data-editable]:focus {
+      outline: 1px solid rgba(245,184,0,0.6);
+      border-radius: 4px;
+      background: rgba(245,184,0,0.05);
+    }
+    body.edit-mode .crew-card { pointer-events: none; opacity: 0.5; }
+    body.edit-mode .back-btn { pointer-events: none; }
+
+    /* ── TOOLBAR ── */
+    .edit-toolbar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+    }
+    .toolbar-btn {
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      letter-spacing: 0.5px;
+      transition: all 0.15s;
+    }
+    .toolbar-btn.edit {
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .toolbar-btn.edit:hover { color: var(--accent); border-color: var(--accent); }
+    .toolbar-btn.save {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      display: none;
+    }
+    .toolbar-btn.save:hover { filter: brightness(1.1); }
+    body.edit-mode .toolbar-btn.edit { display: none; }
+    body.edit-mode .toolbar-btn.save { display: block; }
+
+    /* Color picker */
+    .color-pick-wrap {
+      position: relative;
+      width: 28px;
+      height: 28px;
+    }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .color-swatch:hover { transform: scale(1.15); }
+    #colorPicker {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── DELIVERABLES BUTTON ── */
+    .deliverables-btn {
+      display: block;
+      margin: 24px auto 0;
+      padding: 14px 28px;
+      background: var(--accent);
+      color: #000;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 12px;
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: 0.3px;
+      transition: filter 0.15s, transform 0.15s;
+      max-width: 320px;
+    }
+    .deliverables-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* ── LA LOGO ── */
+    .la-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .la-logo-wrap img.logo-main { height: 44px; width: auto; }
+    .la-logo-wrap img.logo-slogan { height: 18px; width: auto; opacity: 0.75; }
+    .logo-slogan-text { font-size: 13px; font-weight: 600; color: var(--accent); opacity: 0.7; letter-spacing: 1px; }
+
+    /* ── OUTLINE BUTTON ── */
+    .btn-outline {
+      display: block;
+      margin: 10px auto 0;
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--accent);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid rgba(245,184,0,0.4);
+      border-radius: 12px;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      max-width: 320px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(245,184,0,0.05); }
+
+    /* ── REF LINKS ── */
+    .ref-section {
+      padding: 20px 20px 0;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .ref-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .ref-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .ref-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .ref-link:hover { color: var(--accent); border-color: rgba(245,184,0,0.4); }
+
+    /* ── SCHEDULE PAGE ── */
+    .schedule-day {
+      margin-bottom: 40px;
+    }
+    .schedule-day-header {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 800;
+      padding: 10px 0;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sched-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 12px 16px;
+      align-items: start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sched-row:last-child { border-bottom: none; }
+    .sched-time {
+      font-size: 12px;
+      font-family: monospace;
+      color: var(--accent);
+      font-weight: 700;
+      padding-top: 2px;
+    }
+    .sched-main {}
+    .sched-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .sched-speaker {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sched-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      max-width: 90px;
+      line-height: 1.4;
+    }
+    .sched-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sched-badge.hero { background: rgba(245,184,0,0.15); color: var(--accent); border: 1px solid rgba(245,184,0,0.3); }
+    .sched-badge.break { background: rgba(255,255,255,0.05); color: var(--muted); }
+
+    @media (max-width: 400px) {
+      .crew-grid { grid-template-columns: 1fr; }
+      .crew-card.all { grid-column: 1; }
+      .sched-row { grid-template-columns: 55px 1fr; }
+      .sched-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="home-header">
+    <div class="la-logo-wrap">
+      <img class="logo-main" src="data:image/png;base64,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" alt="LA Filmes">
+      <div class="logo-slogan-text">para o mundo ver você.</div>
+    </div>
+    <div class="tag">Briefing de Produção</div>
+    <h1>Imersão Empresarial<br>Useebrasil</h1>
+    <div class="sub">NOR Group</div>
+    <div class="event-meta">
+      <div class="meta-item">📅 <span>27 e 28 de Março</span></div>
+      <div class="meta-item">🕗 <span>08:00 – 18:00</span></div>
+      <div class="meta-item">📍 <span>Serrana – SP</span></div>
+    </div>
+    <a class="deliverables-btn" href="https://drive.google.com/drive/folders/1tePrCHWdsML2cGCb37X9BHzPkxF0weZO?usp=sharing" target="_blank" rel="noopener">
+      ↑ Upload Entregáveis
+    </a>
+    <button class="btn-outline" onclick="showPage('cronograma')">
+      📅 Cronograma Completo
+    </button>
+  </div>
+
+  <div class="ref-section">
+    <div class="ref-label">Referência de eventos menores</div>
+    <div class="ref-links">
+      <a class="ref-link" href="https://drive.google.com/file/d/1Nd8BxxXsg8n6_SOJNhYuuPz6BuukMSDc/view?usp=sharing" target="_blank" rel="noopener">↗ Ref 1 — ORION</a>
+      <a class="ref-link" href="https://drive.google.com/file/d/14Fv-TfvCTqb6TgmPZkQ8MpiPJs0H_IhJ/view?usp=sharing" target="_blank" rel="noopener">↗ Ref 2 — Turus</a>
+    </div>
+  </div>
+
+  <div class="crew-section">
+    <h2>Selecione sua função</h2>
+    <div class="crew-grid">
+
+<a class="crew-card all" href="javascript:void(0)" onclick="showPage('todos')"  style="grid-column: 1 / -1; border-color: #333; background: linear-gradient(135deg, #1a1a1a, #111);" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='#333'">
+        <div class="crew-icon">🎬</div>
+        <div class="crew-name">Toda a Equipe</div>
+        <div class="crew-role">Momentos críticos · Riscos · Regras gerais</div>
+        <div class="crew-arrow">›</div>
+      </a>
+
+      <a class="crew-card" href="javascript:void(0)" onclick="showPage('luan')">
+        <div class="crew-icon">🎯</div>
+        <div class="crew-name">Luan Aires</div>
+        <div class="crew-role">Direção Geral</div>
+        <div class="crew-arrow">›</div>
+      </a>
+
+      <a class="crew-card" href="javascript:void(0)" onclick="showPage('joao')">
+        <div class="crew-icon">📹</div>
+        <div class="crew-name">João Daniel</div>
+        <div class="crew-role">Gravação Integral</div>
+        <div class="crew-arrow">›</div>
+      </a>
+
+      <a class="crew-card" href="javascript:void(0)" onclick="showPage('gui')">
+        <div class="crew-icon">🎥</div>
+        <div class="crew-name">Gui</div>
+        <div class="crew-role">Aftermovie + Reels</div>
+        <div class="crew-arrow">›</div>
+      </a>
+
+      <a class="crew-card" href="javascript:void(0)" onclick="showPage('shai')">
+        <div class="crew-icon">📽</div>
+        <div class="crew-name">Shai</div>
+        <div class="crew-role">Captação de Vídeo</div>
+        <div class="crew-arrow">›</div>
+      </a>
+
+      <a class="crew-card" href="javascript:void(0)" onclick="showPage('jotape')">
+        <div class="crew-icon">📸</div>
+        <div class="crew-name">Jotapê</div>
+        <div class="crew-role">Fotografia</div>
+        <div class="crew-arrow">›</div>
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     TODA A EQUIPE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-todos">
+  <div class="briefing-nav">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <div class="nav-title">Toda a Equipe</div>
+  </div>
+  <div class="briefing-hero">
+    <div class="briefing-icon">🎬</div>
+    <div class="briefing-name">Toda a Equipe</div>
+    <div class="briefing-role">Momentos críticos · Regras · Logística</div>
+  </div>
+  <div class="briefing-content">
+
+    <div class="section">
+      <div class="section-label">⚠️ Momentos Críticos — Tolerância Zero</div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 09:00</div>
+          <div class="moment-desc">Apresentação dos Participantes</div>
+          <div class="moment-note">Toda a equipe de vídeo na sala. Close em cada rosto.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 09:30</div>
+          <div class="moment-desc">Storytelling — Fundadores da Usee</div>
+          <div class="moment-note">Coração emocional do aftermovie. João: integral. Gui: close de convicção.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 14:30</div>
+          <div class="moment-desc">Tour da Operação Logística</div>
+          <div class="moment-note">SEQUÊNCIA HERO. Gui à frente com gimbal. Shai cobre reações. Jotapê: detalhe.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 14:00</div>
+          <div class="moment-desc">Kennyd Willker — Cinco Níveis de Liderança</div>
+          <div class="moment-note">Alta energia. Gui em modo reel. Shai: reações da plateia.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 15:00</div>
+          <div class="moment-desc">Atividade — Planejamento 90 Dias</div>
+          <div class="moment-note">Gui: close em mãos escrevendo. Shai: wide do ambiente coletivo.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 16:00</div>
+          <div class="moment-desc">Encerramento e Despedida</div>
+          <div class="moment-note">Última oportunidade. Toda a equipe presente e focada.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">📋 Regras Gerais</div>
+      <div class="rule-box"><strong>Chegada:</strong> Todos chegam até as 07:30 — não 08:00.</div>
+      <div class="rule-box"><strong>Bateria + cartão:</strong> Trocar em TODO coffee break. Sem exceção.</div>
+      <div class="rule-box"><strong>Problema técnico:</strong> Chamar Luan imediatamente. Não tentar resolver sozinho durante o evento.</div>
+      <div class="rule-box"><strong>Áudio falhar:</strong> João Daniel levanta a mão na hora. Luan resolve.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">📁 Upload dos Arquivos</div>
+      <div class="card">
+        <div class="card-title">Pasta no Google Drive</div>
+        <div class="card-body">
+          Subir os arquivos na pasta compartilhada pelo Luan.<br><br>
+          <strong>Organização:</strong><br>
+          /Palestras (João Daniel)<br>
+          /Cinematic + Reels (Gui)<br>
+          /B-Roll (Shai)<br>
+          /Fotos (Jotapê)<br>
+          /Depoimentos
+        </div>
+      </div>
+    </div>
+
+    <div class="briefing-footer">
+      Imersão Useebrasil · Março 2026 · LA Filmes
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     LUAN — DIREÇÃO
+══════════════════════════════════════════════ -->
+<div class="page" id="page-luan">
+  <div class="briefing-nav">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <div class="nav-title">Direção Geral</div>
+  </div>
+  <div class="briefing-hero">
+    <div class="briefing-icon">🎯</div>
+    <div class="briefing-name">Luan Aires</div>
+    <div class="briefing-role">Direção Geral · Frame Chief</div>
+  </div>
+  <div class="briefing-content">
+
+    <div class="section">
+      <div class="section-label">🎬 A Narrativa do Evento</div>
+      <div class="card">
+        <div class="card-title">A História</div>
+        <div class="card-body">10–15 empresários chegam com seus caos particulares. Encontram uma empresa que já passou por tudo isso e sobreviveu. Em dois dias saem com clareza, estratégia e uma rede de contatos. <br><br>O aftermovie não documenta o evento — <strong>ele vende a próxima imersão.</strong></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Arco Emocional</div>
+        <div class="card-body">
+          <strong>Dia 1:</strong> Expectativa → Identidade → Admiração → Inquietação → Espanto → Expansão<br><br>
+          <strong>Dia 2:</strong> Aprofundamento → Maturidade → Identidade de Líder → Comprometimento → Pertencimento
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">🎙 Estratégia de Depoimentos</div>
+      <div class="card">
+        <div class="card-title">Quem entrevistar</div>
+        <div class="card-body">
+          • <strong>2–3 participantes</strong> após encerramento Dia 1<br>
+          • <strong>2–3 participantes</strong> após encerramento Dia 2<br>
+          • <strong>Fundadores da Usee</strong> — intervalo Dia 2<br>
+          • <strong>Kennyd Willker</strong> — após palestra (se disponível)
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Perguntas — Fim do Dia 1</div>
+        <div class="card-body">
+          <div class="question">"O que você descobriu hoje que vai mudar alguma coisa no seu negócio?"</div>
+          <div class="question">"Quando você chegou esta manhã, o que você esperava? O que você encontrou?"</div>
+          <div class="question">"Qual foi o momento que mais te surpreendeu até agora?"</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Perguntas — Fim do Dia 2</div>
+        <div class="card-body">
+          <div class="question">"O que você vai fazer diferente na próxima semana por causa dessa imersão?"</div>
+          <div class="question">"Se você tivesse que convencer um colega empresário a vir, o que você diria?"</div>
+          <div class="question">"Qual foi a virada de chave desses dois dias?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">⚠️ Riscos e Mitigações</div>
+
+      <div class="risk-item">
+        <div class="risk-header">
+          <div class="risk-title">Lavlier falha durante palestra</div>
+          <div class="risk-badge alta">ALTA</div>
+        </div>
+        <div class="risk-solution">→ João Daniel mantém shotgun ativo como backup constante</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-header">
+          <div class="risk-title">Acesso restrito no tour da operação</div>
+          <div class="risk-badge alta">ALTA</div>
+        </div>
+        <div class="risk-solution">→ Confirmar acesso com anfitriões às 07:00 antes de tudo</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-header">
+          <div class="risk-title">Participantes resistentes ao depoimento</div>
+          <div class="risk-badge media">MÉDIA</div>
+        </div>
+        <div class="risk-solution">→ Abordagem pessoal do Luan — não delegar para a equipe</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-header">
+          <div class="risk-title">Gui sem tempo para render o Reel 1</div>
+          <div class="risk-badge media">MÉDIA</div>
+        </div>
+        <div class="risk-solution">→ Reel 1: máximo 3–4 planos simples. Velocidade > perfeição</div>
+      </div>
+    </div>
+
+    <div class="briefing-footer">
+      Imersão Useebrasil · Março 2026 · LA Filmes
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     JOÃO DANIEL
+══════════════════════════════════════════════ -->
+<div class="page" id="page-joao">
+  <div class="briefing-nav">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <div class="nav-title">Gravação Integral</div>
+  </div>
+  <div class="briefing-hero">
+    <div class="briefing-icon">📹</div>
+    <div class="briefing-name">João Daniel</div>
+    <div class="briefing-role">Gravação Integral das Palestras</div>
+  </div>
+  <div class="briefing-content">
+
+    <div class="section">
+      <div class="section-label">🎯 Sua Função</div>
+      <div class="rule-box"><strong>Você é a âncora.</strong> Câmera fixada, áudio limpo, cobertura de 100% de cada palestra. Sem perder um segundo de fala.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">📷 Setup de Câmera</div>
+      <div class="card">
+        <div class="card-body">
+          • Plano fixo — cabeça à cintura do speaker, centralizado<br>
+          • Câmera posicionada e testada <strong>antes das 08:30</strong><br>
+          • Branco balanceado, exposição manual travada<br>
+          • <strong>Não mover a câmera durante falas</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">🎙 Setup de Áudio</div>
+      <div class="card">
+        <div class="card-body">
+          • Lavlier no speaker principal de cada sessão<br>
+          • Shotgun da câmera <strong>sempre ativo como backup</strong><br>
+          • Monitor o nível de áudio durante toda a palestra<br>
+          • Se o sinal cair: <strong>levanta a mão imediatamente</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">⚠️ Sessões Prioritárias</div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 09:30 – 11:00</div>
+          <div class="moment-desc">Storytelling — Fundadores da Usee</div>
+          <div class="moment-note">A mais importante. Coração do aftermovie.</div>
+        </div>
+      </div>
+
+      <div class="moment high">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 11:15 – 12:30</div>
+          <div class="moment-desc">Finanças E-commerce (Rangel)</div>
+          <div class="moment-note">Lavlier obrigatório.</div>
+        </div>
+      </div>
+
+      <div class="moment high">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 17:15 – 19:00</div>
+          <div class="moment-desc">Tendências e Plataformas (Pedro Colin)</div>
+          <div class="moment-note">Autoridade de mercado — áudio perfeito.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 14:00 – 15:00</div>
+          <div class="moment-desc">Kennyd Willker — Liderança</div>
+          <div class="moment-note">Alta energia. Integral + limpo.</div>
+        </div>
+      </div>
+
+      <div class="moment high">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 09:00 – 11:00</div>
+          <div class="moment-desc">Fornecedores + Fiscal (TecCon)</div>
+          <div class="moment-note">Conteúdo técnico de alto valor.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">✅ Checklist Operacional</div>
+      <ul class="checklist">
+        <li><span class="check-icon">○</span> Chegar até 07:30</li>
+        <li><span class="check-icon">○</span> Câmera posicionada antes de 08:30</li>
+        <li><span class="check-icon">○</span> Testar áudio com gravação de 30s antes de cada palestra</li>
+        <li><span class="check-icon warn">!</span> Trocar bateria + cartão em TODO coffee break</li>
+        <li><span class="check-icon warn">!</span> Áudio falhou = mão levantada imediatamente</li>
+        <li><span class="check-icon">○</span> Upload: pasta /Palestras no Drive ao final do dia</li>
+      </ul>
+    </div>
+
+    <div class="briefing-footer">
+      Imersão Useebrasil · Março 2026 · LA Filmes
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     GUI
+══════════════════════════════════════════════ -->
+<div class="page" id="page-gui">
+  <div class="briefing-nav">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <div class="nav-title">Aftermovie + Reels</div>
+  </div>
+  <div class="briefing-hero">
+    <div class="briefing-icon">🎥</div>
+    <div class="briefing-name">Gui</div>
+    <div class="briefing-role">Aftermovie · Reels em Tempo Real</div>
+  </div>
+  <div class="briefing-content">
+
+    <div class="section">
+      <div class="section-label">🎯 Sua Função</div>
+      <div class="rule-box"><strong>Você é o olho cinematográfico.</strong> Qualidade e intenção acima de cobertura. Cada plano deve ter um propósito claro no aftermovie ou num reel.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">⚠️ Prioridades Absolutas</div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 09:00</div>
+          <div class="moment-desc">Close em cada participante nas apresentações</div>
+          <div class="moment-note">São os personagens do aftermovie. Rosto + expressão.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 09:30</div>
+          <div class="moment-desc">Close dos fundadores + reações da plateia</div>
+          <div class="moment-note">Momento de convicção nos rostos. Segurar 3s após a frase impacto.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 14:30 🔴 HERO</div>
+          <div class="moment-desc">Tour da Operação — SEQUÊNCIA PRINCIPAL</div>
+          <div class="moment-note">Gimbal. Wide do galpão → participante caminhando → detalhe da operação → reação de perto.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 15:00</div>
+          <div class="moment-desc">Atividade — Plano 90 Dias</div>
+          <div class="moment-note">Plano apertado nas mãos escrevendo. Cena final do aftermovie.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">📲 4 Reels em Tempo Real</div>
+
+      <div class="reel-card">
+        <div class="reel-header">
+          <div class="reel-num">1</div>
+          <div>
+            <div class="reel-title">Energia da Chegada</div>
+            <div class="reel-timing">Postar: ~11h do Dia 1</div>
+          </div>
+        </div>
+        <div class="reel-body">
+          Credenciamento, kit, primeiros contatos, abertura. Tom: antecipação.<br>
+          <strong>Hook:</strong> Badge sendo colocado → corte para wide da sala cheia.
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-header">
+          <div class="reel-num">2</div>
+          <div>
+            <div class="reel-title">A Operação ao Vivo</div>
+            <div class="reel-timing">Postar: durante o happy hour Dia 1</div>
+          </div>
+        </div>
+        <div class="reel-body">
+          Tour logístico — produto em movimento, escala, reações.<br>
+          <strong>Hook:</strong> Close em produto sendo separado → pull back revelando a escala → reação de participante.
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-header">
+          <div class="reel-num">3</div>
+          <div>
+            <div class="reel-title">O Insight do Dia 2</div>
+            <div class="reel-timing">Postar: manhã/tarde Dia 2</div>
+          </div>
+        </div>
+        <div class="reel-body">
+          Melhor frase do Kennyd Willker ou speaker de maior impacto.<br>
+          <strong>Formato:</strong> Fala com legenda + corte para reação da plateia.
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-header">
+          <div class="reel-num">4</div>
+          <div>
+            <div class="reel-title">Encerramento + Plano 90 Dias</div>
+            <div class="reel-timing">Postar: até 2h após o encerramento</div>
+          </div>
+        </div>
+        <div class="reel-body">
+          Mãos escrevendo o plano + encerramento em grupo + depoimento rápido (15s).<br>
+          <strong>Tom:</strong> Comprometimento, pertencimento.
+        </div>
+      </div>
+
+      <div class="rule-box"><strong>Regra dos reels:</strong> Velocidade > perfeição. 3–4 planos limpos postados na hora valem mais que um reel complexo postado tarde.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">🎬 Estrutura do Aftermovie</div>
+      <div class="card">
+        <div class="card-title">Abertura (00:00 – 00:25)</div>
+        <div class="card-body">Chegada, kit, wide da sala. Sem falas. Trilha cresce lentamente.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Revelação Dia 1 (00:25 – 01:50)</div>
+        <div class="card-body">Apresentações dos participantes → Storytelling Usee → Speakers → <strong>Tour da operação HERO</strong></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Clímax — Depoimentos (01:50 – 02:30)</div>
+        <div class="card-body">2–3 participantes falando sobre transformação. Frases de impacto intercaladas com imagens.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Encerramento (02:30 – 03:50)</div>
+        <div class="card-body">Plano 90 dias → grupo no encerramento → logo + CTA para próxima imersão.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">✅ Checklist Operacional</div>
+      <ul class="checklist">
+        <li><span class="check-icon">○</span> Gimbal calibrado antes de 07:30</li>
+        <li><span class="check-icon">○</span> Plano de abertura na chegada dos participantes (08:00)</li>
+        <li><span class="check-icon warn">!</span> Trocar bateria + cartão em TODO coffee break</li>
+        <li><span class="check-icon warn">!</span> Tour às 14:30 — prioridade máxima do Dia 1</li>
+        <li><span class="check-icon">○</span> Upload: pasta /Cinematic + Reels no Drive ao final do dia</li>
+      </ul>
+    </div>
+
+    <div class="briefing-footer">
+      Imersão Useebrasil · Março 2026 · LA Filmes
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SHAI
+══════════════════════════════════════════════ -->
+<div class="page" id="page-shai">
+  <div class="briefing-nav">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <div class="nav-title">Captação de Vídeo</div>
+  </div>
+  <div class="briefing-hero">
+    <div class="briefing-icon">📽</div>
+    <div class="briefing-name">Shai</div>
+    <div class="briefing-role">Captação de Vídeo · B-Roll · Reações</div>
+  </div>
+  <div class="briefing-content">
+
+    <div class="section">
+      <div class="section-label">🎯 Sua Função</div>
+      <div class="rule-box"><strong>Você cobre o que o Gui não consegue.</strong> Reações da plateia, B-roll, bastidores, conversas nos intervalos. Você é a camada humana e emocional da produção.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">🔍 Foco Principal</div>
+      <div class="card">
+        <div class="card-title">Durante Palestras</div>
+        <div class="card-body">
+          • Reações dos participantes: concordância, surpresa, reflexão<br>
+          • Participantes anotando, inclinando a cabeça, levantando a mão<br>
+          • <strong>3–5 reações diferentes por palestra</strong><br>
+          • Não forçar — esperar o momento real
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Nos Intervalos</div>
+        <div class="card-body">
+          • Conversas naturais entre participantes<br>
+          • Mesa de coffee — mãos, xícaras, ambiente<br>
+          • Participantes trocando contato, rindo, gesticulando<br>
+          • Não peça para repetirem. Espere e capture.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Tour da Operação (14:30 Dia 1)</div>
+        <div class="card-body">
+          • Reações de perto enquanto o Gui faz os wides<br>
+          • Close em expressões de admiração ou surpresa<br>
+          • Detalhe da operação: código de barras, embalagem, produto<br>
+          • Over-the-shoulder: participante observando colaborador explicar
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Atividade 90 Dias (15:00 Dia 2)</div>
+        <div class="card-body">
+          • Wide do ambiente com todos escrevendo<br>
+          • Clima de concentração e comprometimento coletivo
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">🎙 Depoimentos — Quando Luan sinalizar</div>
+      <div class="card">
+        <div class="card-body">
+          Quando o Luan indicar um participante para depoimento:<br><br>
+          • Montar o <strong>segundo ângulo</strong> (perfil do entrevistado)<br>
+          • Setup rápido — Gui na câmera principal, você no perfil<br>
+          • Shotgun ativo como backup<br>
+          • Não falar durante a entrevista
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">✅ Checklist — B-Roll Obrigatório</div>
+      <ul class="checklist">
+        <li><span class="check-icon warn">!</span> Kit completo (badge, notebook, caneta) — antes das 08:30</li>
+        <li><span class="check-icon">○</span> 3–5 reações de participante por palestra</li>
+        <li><span class="check-icon">○</span> Conversas e networkings nos intervalos</li>
+        <li><span class="check-icon">○</span> Reações no tour da operação</li>
+        <li><span class="check-icon">○</span> Wide da atividade de 90 dias</li>
+        <li><span class="check-icon warn">!</span> Trocar bateria + cartão em TODO coffee break</li>
+        <li><span class="check-icon">○</span> Upload: pasta /B-Roll no Drive ao final do dia</li>
+      </ul>
+    </div>
+
+    <div class="briefing-footer">
+      Imersão Useebrasil · Março 2026 · LA Filmes
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     JOTAPÊ
+══════════════════════════════════════════════ -->
+<div class="page" id="page-jotape">
+  <div class="briefing-nav">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <div class="nav-title">Fotografia</div>
+  </div>
+  <div class="briefing-hero">
+    <div class="briefing-icon">📸</div>
+    <div class="briefing-name">Jotapê</div>
+    <div class="briefing-role">Fotografia</div>
+  </div>
+  <div class="briefing-content">
+
+    <div class="section">
+      <div class="section-label">🎯 Sua Função</div>
+      <div class="rule-box"><strong>Fotos de expressão e conexão humana primeiro.</strong> Fotos "bonitas" de ambiente são secundárias. O que vende a próxima imersão é o rosto de um empresário no momento de insight.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">📸 Momentos Prioritários</div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 08:00–09:00</div>
+          <div class="moment-desc">Credenciamento e Distribuição do Kit</div>
+          <div class="moment-note">Detalhe do kit + primeiros contatos + ambiente.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 09:00</div>
+          <div class="moment-desc">Apresentação dos Participantes</div>
+          <div class="moment-note">Retrato individual de cada participante se apresentando.</div>
+        </div>
+      </div>
+
+      <div class="moment high">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 09:30</div>
+          <div class="moment-desc">Storytelling — Fundadores da Usee</div>
+          <div class="moment-note">Foto de autoridade dos founders no momento de convicção.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 1 · 14:30</div>
+          <div class="moment-desc">Tour da Operação Logística</div>
+          <div class="moment-note">Escala do espaço + detalhe de produto + participante interagindo com operação.</div>
+        </div>
+      </div>
+
+      <div class="moment high">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 14:00</div>
+          <div class="moment-desc">Kennyd Willker — Liderança</div>
+          <div class="moment-note">Foto de autoridade + reações da plateia.</div>
+        </div>
+      </div>
+
+      <div class="moment critical">
+        <div class="moment-dot"></div>
+        <div>
+          <div class="moment-time">DIA 2 · 16:00</div>
+          <div class="moment-desc">Encerramento e Grupo</div>
+          <div class="moment-note">Foto de grupo + celebração + últimas conexões.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">✅ Checklist de Entrega</div>
+      <ul class="checklist">
+        <li><span class="check-icon">○</span> Chegar até 07:30</li>
+        <li><span class="check-icon warn">!</span> Fotos do kit antes das 08:30 (cena desaparece depois)</li>
+        <li><span class="check-icon">○</span> Retrato de cada participante durante apresentações</li>
+        <li><span class="check-icon">○</span> Cobertura completa do tour logístico</li>
+        <li><span class="check-icon">○</span> Selecionar 30–50 melhores fotos para o Drive</li>
+        <li><span class="check-icon">○</span> Upload: pasta /Fotos no Drive ao final do dia</li>
+      </ul>
+    </div>
+
+    <div class="briefing-footer">
+      Imersão Useebrasil · Março 2026 · LA Filmes
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     CRONOGRAMA COMPLETO
+══════════════════════════════════════════════ -->
+<div class="page" id="page-cronograma">
+  <div class="briefing-nav">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <div class="nav-title">Cronograma</div>
+  </div>
+  <div class="briefing-hero">
+    <div class="briefing-icon">📅</div>
+    <div class="briefing-name">Cronograma Completo</div>
+    <div class="briefing-role">Imersão Empresarial Useebrasil · 27 e 28 de Março</div>
+  </div>
+  <div class="briefing-content">
+
+    <div class="schedule-day">
+      <div class="schedule-day-header">Dia 1 — 27 de Março, Quinta-feira</div>
+
+      <div class="sched-row">
+        <div class="sched-time">08:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Credenciamento e Kit de Boas-vindas</div>
+          <div class="sched-speaker">Equipe Useebrasil</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge break">entrada</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">09:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Apresentação dos Participantes</div>
+          <div class="sched-speaker">Todos</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge hero">hero</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">09:30</div>
+        <div class="sched-main">
+          <div class="sched-title">Storytelling — A História da Useebrasil</div>
+          <div class="sched-speaker">Fundadores da Usee</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge hero">hero</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">11:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Coffee Break</div>
+          <div class="sched-speaker">—</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge break">intervalo</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">11:15</div>
+        <div class="sched-main">
+          <div class="sched-title">Finanças para E-commerce</div>
+          <div class="sched-speaker">Rangel</div>
+        </div>
+        <div class="sched-note"></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">12:30</div>
+        <div class="sched-main">
+          <div class="sched-title">Almoço</div>
+          <div class="sched-speaker">—</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge break">intervalo</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">14:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Retomada das Atividades</div>
+          <div class="sched-speaker">—</div>
+        </div>
+        <div class="sched-note"></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">14:30</div>
+        <div class="sched-main">
+          <div class="sched-title">Tour da Operação Logística</div>
+          <div class="sched-speaker">Equipe Usee</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge hero">hero</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">17:15</div>
+        <div class="sched-main">
+          <div class="sched-title">Tendências e Plataformas de E-commerce</div>
+          <div class="sched-speaker">Pedro Colin</div>
+        </div>
+        <div class="sched-note"></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">19:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Encerramento Dia 1 + Happy Hour</div>
+          <div class="sched-speaker">—</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge break">network</span></div>
+      </div>
+    </div>
+
+    <div class="schedule-day">
+      <div class="schedule-day-header">Dia 2 — 28 de Março, Sexta-feira</div>
+
+      <div class="sched-row">
+        <div class="sched-time">08:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Abertura e Recapitulação</div>
+          <div class="sched-speaker">Equipe Useebrasil</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge break">entrada</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">09:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Fornecedores + Gestão Fiscal</div>
+          <div class="sched-speaker">TecCon</div>
+        </div>
+        <div class="sched-note"></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">11:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Coffee Break</div>
+          <div class="sched-speaker">—</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge break">intervalo</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">12:30</div>
+        <div class="sched-main">
+          <div class="sched-title">Almoço</div>
+          <div class="sched-speaker">—</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge break">intervalo</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">14:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Cinco Níveis de Liderança</div>
+          <div class="sched-speaker">Kennyd Willker</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge hero">hero</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">15:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Atividade — Planejamento 90 Dias</div>
+          <div class="sched-speaker">Facilitação</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge hero">hero</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="sched-time">16:00</div>
+        <div class="sched-main">
+          <div class="sched-title">Encerramento e Despedida</div>
+          <div class="sched-speaker">—</div>
+        </div>
+        <div class="sched-note"><span class="sched-badge hero">encerr.</span></div>
+      </div>
+    </div>
+
+    <div class="briefing-footer">
+      Imersão Useebrasil · Março 2026 · LA Filmes
+    </div>
+  </div>
+</div>
+
+
+<!-- ── TOOLBAR ── -->
+<div class="edit-toolbar">
+  <div class="color-pick-wrap">
+    <div class="color-swatch" id="colorSwatch"></div>
+    <input type="color" id="colorPicker" value="#F5B800">
+  </div>
+  <button class="toolbar-btn edit" onclick="enterEditMode()">✏ Editar</button>
+  <button class="toolbar-btn save" onclick="saveEdits()">✓ Salvar</button>
+</div>
+
+<script>
+  const VALID_PAGES = ['home', 'todos', 'luan', 'joao', 'gui', 'shai', 'jotape', 'cronograma'];
+
+  const EDITABLE_SELECTORS = [
+    '.card-title', '.card-body',
+    '.moment-desc', '.moment-note', '.moment-time',
+    '.reel-title', '.reel-body', '.reel-timing',
+    '.rule-box',
+    '.question',
+    '.risk-title', '.risk-solution',
+    '.briefing-name', '.briefing-role',
+    '.checklist li',
+    '.home-header h1', '.home-header .sub', '.home-header .tag',
+    '.crew-name', '.crew-role', '.crew-section h2',
+    '.ref-label',
+    '.meta-item span',
+    '.section-label',
+    '.sched-title', '.sched-speaker',
+  ];
+
+  function showPage(id) {
+    if (document.body.classList.contains('edit-mode')) return;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+    history.replaceState(null, '', '#' + id);
+  }
+
+  function getEditables() {
+    return [...document.querySelectorAll(EDITABLE_SELECTORS.join(','))];
+  }
+
+  function enterEditMode() {
+    document.body.classList.add('edit-mode');
+    // Assign stable keys by selector+index so storage never corrupts
+    EDITABLE_SELECTORS.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        el.setAttribute('data-edit-key', sel.replace(/[^a-z0-9]/gi,'_') + '_' + i);
+        el.setAttribute('data-editable', '');
+        el.contentEditable = 'true';
+        el.spellcheck = false;
+      });
+    });
+  }
+
+  function saveEdits() {
+    const map = {};
+    getEditables().forEach(el => {
+      const key = el.getAttribute('data-edit-key');
+      if (key) map[key] = el.innerHTML;
+    });
+    localStorage.setItem('briefing-edits-v2', JSON.stringify(map));
+    document.body.classList.remove('edit-mode');
+    getEditables().forEach(el => { el.contentEditable = 'false'; });
+  }
+
+  function loadEdits() {
+    const saved = localStorage.getItem('briefing-edits-v2');
+    if (!saved) return;
+    const map = JSON.parse(saved);
+    EDITABLE_SELECTORS.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        const key = sel.replace(/[^a-z0-9]/gi,'_') + '_' + i;
+        if (map[key] !== undefined) el.innerHTML = map[key];
+      });
+    });
+  }
+
+  // ── Color picker ──
+  function applyAccent(color) {
+    document.documentElement.style.setProperty('--accent', color);
+    document.documentElement.style.setProperty('--amber', color);
+    document.getElementById('colorSwatch').style.background = color;
+    localStorage.setItem('briefing-accent', color);
+  }
+
+  document.getElementById('colorPicker').addEventListener('input', function() {
+    applyAccent(this.value);
+  });
+
+  window.addEventListener('load', function() {
+    // Restore accent color
+    const savedColor = localStorage.getItem('briefing-accent');
+    if (savedColor) {
+      applyAccent(savedColor);
+      document.getElementById('colorPicker').value = savedColor;
+    }
+
+    // Restore edits
+    loadEdits();
+
+    // Hash routing
+    const hash = window.location.hash.replace('#', '');
+    if (hash && VALID_PAGES.includes(hash)) showPage(hash);
+  });
+</script>
+</body>
+</html>
